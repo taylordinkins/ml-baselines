@@ -26,5 +26,5 @@ Open issues are in [ISSUES.md](ISSUES.md).
 | 2026-12-03 | `train_model.py --site CMN --model-type mlp gradient_boosting --from-shipped` | MLP 0.254 / 0.355 / 0.296 (= Table 2). GB F1 0.338 (= shipped). |
 | 2026-12-03 | `train_job.sh`, job 695856, `--from-shipped`, uncommitted changes on `a9ae187` | MLP: 7/7 sites = Table 2 (3 dp). GB: 6/7 = shipped, ZEP +0.002. RF: −0.003 to +0.011 (I11). RPB, THD failed: missing features (I10). |
 | 2026-12-03 | Supplement Tables S2–S10 vs shipped models (all 27) | 6 setting differences (I12). Shipped scores = Table 2, S5, S8. |
-| 2026-12-03 | `train_job.sh`, job 695869, RPB + THD, `SKIP_MISSING=1`, commit `f4a1aa7` | MLP and GB: retrained = shipped model on the same reduced test set (exact). Difference from paper only from the skipped year: MLP RPB F1 +0.002, THD −0.005; GB RPB +0.004, THD −0.003. RF: does not match shipped (I11). |
+| 2026-12-03 | `train_job.sh`, job 695869, RPB + THD, `SKIP_MISSING=1`, commit `52cb5bb` (was `f4a1aa7` before history rewrite) | MLP and GB: retrained = shipped model on the same reduced test set (exact). Difference from paper only from the skipped year: MLP RPB F1 +0.002, THD −0.005; GB RPB +0.004, THD −0.003. RF: does not match shipped (I11). |
 | — | `--mode grid` | Not run yet. |
