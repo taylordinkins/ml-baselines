@@ -5,7 +5,7 @@
         "full_period": [1987, 2024],
 
         "training_period": [2017, 2019],
-        "validation_period": [2020, 2020],
+        "validation_period": [2020, 2021],
         "testing_period": [1987, 2024]
     },
 
@@ -15,7 +15,7 @@
         "full_period": [1980, 2024],
 
         "training_period": [2017, 2019],
-        "validation_period": [2020, 2020],
+        "validation_period": [2020, 2021],
         "testing_period": [1980, 2024]
     },
 
@@ -25,7 +25,7 @@
         "full_period": [1978, 2024],
 
         "training_period": [2017, 2019],
-        "validation_period": [2020, 2020],
+        "validation_period": [2020, 2021],
         "testing_period": [1978, 2024]
     },
 
@@ -35,7 +35,7 @@
         "full_period": [2008, 2024],
 
         "training_period": [2017, 2019],
-        "validation_period": [2020, 2020],
+        "validation_period": [2020, 2021],
         "testing_period": [2008, 2024]
     },
 
@@ -45,7 +45,7 @@
         "full_period": [2000, 2024],
 
         "training_period": [2017, 2019],
-        "validation_period": [2020, 2020],
+        "validation_period": [2020, 2021],
         "testing_period": [2000, 2024]
     },
 
@@ -55,7 +55,7 @@
         "full_period": [2002, 2024],
 
         "training_period": [2017, 2019],
-        "validation_period": [2020, 2020],
+        "validation_period": [2020, 2021],
         "testing_period": [2002, 2024]
     },
 
@@ -65,7 +65,7 @@
         "full_period": [1996, 2024],
 
         "training_period": [2017, 2019],
-        "validation_period": [2020, 2020],
+        "validation_period": [2020, 2021],
         "testing_period": [2000, 2024]
     },
 
@@ -75,7 +75,7 @@
         "full_period": [2002, 2024],
 
         "training_period": [2017, 2019],
-        "validation_period": [2020, 2020],
+        "validation_period": [2020, 2021],
         "testing_period": [2002, 2024]
     },
 
@@ -85,7 +85,7 @@
         "full_period": [1979, 2024],
 
         "training_period": [2017, 2019],
-        "validation_period": [2020, 2020],
+        "validation_period": [2020, 2021],
         "testing_period": [2000, 2024]
     }
 }

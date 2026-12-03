@@ -39,7 +39,7 @@ Example structure of ```config.json```:
 {
     "met_path": <path to meteorological data files>,
     "obs_path": <path to mole fraction observation files>,
-    "model_type": "MLPClassifier",
+    "model_type": "mlp",
     "models_path": <defaults to location in repository>,
     "met_type": "arco-era5"
 }

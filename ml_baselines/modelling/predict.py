@@ -20,7 +20,18 @@ from ml_baselines.modelling.plot import plot_confusion_matrix, plot_obs, plot_ob
 from ml_baselines.config import Config
 cfg = Config()
 
-def load_baseline_model(site, model_type="mlp", 
+def _register_legacy_pickle_modules():
+    """
+    The shipped gradient boosting models (scikit-learn 1.8.0) refer to a top-level module "_loss".
+    That module is sklearn._loss._loss. Add the alias so that these models can be loaded.
+    """
+    import sys
+    if "_loss" not in sys.modules:
+        import sklearn._loss._loss as sklearn_loss
+        sys.modules["_loss"] = sklearn_loss
+
+
+def load_baseline_model(site, model_type="mlp",
                         models_folder=cfg.models_path, 
                         timestamp=None, suffix=None, 
                         verbose=True):
@@ -52,6 +63,7 @@ def load_baseline_model(site, model_type="mlp",
     if not model_file:
         raise FileNotFoundError(f"No model found at {model_path}")
 
+    _register_legacy_pickle_modules()
     model_dict = joblib.load(model_file[-1])  # Load the most recent model file
 
     if verbose: print(f"Loaded model from {model_file[-1]}")
