@@ -14,9 +14,10 @@ package_dir = root_dir / "ml_baselines"
 config_defaults = {
         "met_path": "",
         "obs_path": "",
-        "model_type": "MLPClassifier",
+        "model_type": "mlp",
         "models_path": str(root_dir / "models"),
-        "met_type": "arco-era5"
+        "met_type": "arco-era5",
+        "skip_missing_feature_years": False
     }
 
 def setup():

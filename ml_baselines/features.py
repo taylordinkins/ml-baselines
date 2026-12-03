@@ -353,7 +353,8 @@ def open_features(site,
                 start_year=1978,
                 end_year=2024,
                 time_shift_hours=[6, 12, 18, 24],
-                features_dir=""):
+                features_dir="",
+                skip_missing_years=None):
     """
     Opens the preprocessed features for a given site.
 
@@ -364,6 +365,9 @@ def open_features(site,
         time_shift_hours (list of int): List of time shifts in hours to create lagged features for. For example, [6, 24] will create features shifted by 6 and 24 hours.
         features_dir (str): Directory where the features files are located if not in location specified in config. 
             Mainly used for testing purposes. If empty, uses default path.
+        skip_missing_years (bool or None): If True, skip years with no features file (with a warning) instead of
+            raising an error. Years in the training or validation period are never skipped. If None, uses
+            the config value "skip_missing_feature_years" (default False).
 
     Returns:
         pd.DataFrame: Preprocessed features for the site.
@@ -381,10 +385,23 @@ def open_features(site,
 
     files = [features_path / f"features{features_str}_{site.upper()}_{year}.csv.gz" for year in range(start_year, end_year+1)]
 
-    for f in files:
-        if not f.exists():
+    if skip_missing_years is None:
+        skip_missing_years = cfg.skip_missing_feature_years
+
+    missing = [(year, f) for year, f in zip(range(start_year, end_year+1), files) if not f.exists()]
+    if missing:
+        protected = set()
+        for period in (cfg.training_period[site.upper()], cfg.validation_period[site.upper()]):
+            protected.update(range(period[0], period[1]+1))
+        missing_years = [year for year, _ in missing]
+        if not skip_missing_years or protected.intersection(missing_years):
+            f = missing[0][1]
             error_message = f"File {f} does not exist. Please preprocess the data first, or set a start and end year."
+            if skip_missing_years:
+                error_message += " Years in the training or validation period cannot be skipped."
             raise ValueError(error_message)
+        print(f"    WARNING: No features for {site.upper()} in {missing_years}. Skipping these years.")
+        files = [f for f in files if f.exists()]
 
     dfs = []
     for f in files:

@@ -169,3 +169,4 @@ cython_debug/
 
 # Things in this repo
 ml_baselines/config.json
+outputs/
